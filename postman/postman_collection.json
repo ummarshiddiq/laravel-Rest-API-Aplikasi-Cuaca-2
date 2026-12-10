@@ -1,0 +1,225 @@
+{
+  "info": {
+    "name": "Latihan Mandiri Laravel",
+    "description": "Collection untuk menguji Form Pesanan, API Wilayah, Banner Cuaca, dan REST API Produk.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "product_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. REST API Produk",
+      "item": [
+        {
+          "name": "GET - Semua Produk",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/products"
+          }
+        },
+        {
+          "name": "POST - Tambah Produk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201 Created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "const result = pm.response.json();",
+                  "if (result.data && result.data.id) {",
+                  "    pm.collectionVariables.set('product_id', result.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Smartphone Samsung\",\n    \"sku\": \"SKU-{{$timestamp}}\",\n    \"description\": \"Smartphone untuk kebutuhan sehari-hari\",\n    \"price\": 3500000,\n    \"stock\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/api/products"
+          }
+        },
+        {
+          "name": "GET - Detail Produk",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/products/{{product_id}}"
+          }
+        },
+        {
+          "name": "PUT - Update Produk",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Smartphone Samsung Updated\",\n    \"sku\": \"UPDATED-{{$timestamp}}\",\n    \"description\": \"Produk telah diperbarui\",\n    \"price\": 4000000,\n    \"stock\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/api/products/{{product_id}}"
+          }
+        },
+        {
+          "name": "DELETE - Hapus Produk",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/products/{{product_id}}"
+          }
+        },
+        {
+          "name": "GET - Pencarian Produk",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/products?search=laptop"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. API Wilayah",
+      "item": [
+        {
+          "name": "GET - Daftar Provinsi",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/wilayah/provinces"
+          }
+        },
+        {
+          "name": "GET - Kota dari DKI Jakarta",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/wilayah/regencies/31"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Banner Cuaca",
+      "item": [
+        {
+          "name": "GET - Informasi Cuaca",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/weather"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Form Pesanan",
+      "item": [
+        {
+          "name": "POST - Simpan Pesanan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customer_name\": \"Ummar Shiddiq\",\n    \"email\": \"ummar@example.com\",\n    \"address\": \"Jakarta\",\n    \"province_code\": \"31\",\n    \"province_name\": \"DKI Jakarta\",\n    \"city_code\": \"31.71\",\n    \"city_name\": \"Kota Administrasi Jakarta Pusat\",\n    \"quantity\": 2,\n    \"notes\": \"Pesanan untuk pengujian API\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/api/orders"
+          }
+        }
+      ]
+    }
+  ]
+}
